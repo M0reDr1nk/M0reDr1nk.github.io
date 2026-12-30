@@ -1,0 +1,78 @@
+---
+import { Icon } from "astro-icon/components";
+import MainCard from "@/components/MainCard.astro";
+import FeatureCard from "@/components/mdx/FeatureCard.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="首页">
+  <MainCard
+    title="M0reDr1nk"
+    description="总结、分享与记录"
+    textOverlay="首页"
+    infoIcon="lucide:info"
+  >
+    <div class="space-y-8">
+      <section class="py-6">
+        <div class="flex flex-col items-center text-center">
+          <h2
+            class="text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent leading-loose"
+          >
+            总结、分享与记录
+          </h2>
+          <p class="text-xl text-base-content/80 max-w-3xl mb-8">
+            把做过的事写清楚，把学到的东西留下来。
+          </p>
+          <div class="flex flex-wrap gap-4 justify-center">
+            <a href="/blog/category/总结" class="btn btn-primary gap-2 btn-shine-effect">
+              <Icon name="lucide:clipboard-check" class="w-5 h-5" />
+              <span>浏览总结</span>
+            </a>
+            <a href="/blog/category/分享" class="btn btn-outline gap-2">
+              <Icon name="lucide:share-2" class="w-5 h-5" />
+              <span>浏览分享</span>
+            </a>
+            <a href="/blog/category/记录" class="btn btn-outline gap-2">
+              <Icon name="lucide:notebook-pen" class="w-5 h-5" />
+              <span>浏览记录</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-6">
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+          <Icon name="lucide:layers" class="w-6 h-6 text-primary" />
+          <span>三个栏目</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <a href="/blog/category/总结" class="block">
+            <FeatureCard
+              title="总结"
+              description="项目复盘、阶段回顾。写清楚目标、结果、偏差和下一步。"
+              icon="lucide:clipboard-check"
+              color="oklch(0.7 0.2 30)"
+            />
+          </a>
+          <a href="/blog/category/分享" class="block">
+            <FeatureCard
+              title="分享"
+              description="技术文章、工具与工作流。方便自己复用，也方便别人照着做。"
+              icon="lucide:share-2"
+              color="oklch(0.65 0.2 280)"
+            />
+          </a>
+          <a href="/blog/category/记录" class="block">
+            <FeatureCard
+              title="记录"
+              description="学习笔记、调试日志、阅读摘录。先记下事实，再慢慢整理。"
+              icon="lucide:notebook-pen"
+              color="oklch(0.6 0.2 160)"
+            />
+          </a>
+        </div>
+      </section>
+    </div>
+  </MainCard>
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import { USER_FOOTER_SOCIAL_ICONS, USER_NAME, USER_SITE } from "@config";
+import { Icon } from "astro-icon/components";
+---
+
+<footer class="footer bg-base-100 p-10 rounded-xl shadow-lg">
+  <aside>
+    <p>
+      内容采用{" "}
+      <a
+        href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-bold"
+      >
+        CC BY-NC-SA 4.0
+      </a>
+      {" "}协议，转载请注明出处与原文链接
+      <br />
+      Copyright © 2026{" "}
+      <a href={USER_SITE} class="font-bold">{USER_NAME}</a>
+    </p>
+  </aside>
+  <nav>
+    <span class="footer-title">链接</span>
+    <div class="grid grid-flow-col gap-4">
+      {
+        USER_FOOTER_SOCIAL_ICONS.map((icon) => (
+          <div class="tooltip" data-tip={icon.title}>
+            <a tabindex="0" href={icon.href} aria-label={icon.ariaLabel} target="_blank" rel="noopener noreferrer">
+              <Icon name={icon.svg} class="text-2xl md:text-xl" />
+            </a>
+          </div>
+        ))
+      }
+      <div class="tooltip" data-tip="RSS 订阅">
+        <a tabindex="0" href="/rss.xml" aria-label="RSS 订阅">
+          <Icon name="ri:rss-line" class="text-2xl md:text-xl" />
+        </a>
+      </div>
+    </div>
+  </nav>
+</footer>
