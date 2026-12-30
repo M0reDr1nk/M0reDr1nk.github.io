@@ -1,0 +1,52 @@
+---
+import { USER_AVATAR, USER_NAME } from "@config";
+import { Icon } from "astro-icon/components";
+import MainCard from "@/components/MainCard.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="关于">
+  <MainCard
+    title="关于 M0reDr1nk"
+    description="总结、分享与记录"
+    textOverlay="关于"
+    infoIcon="lucide:user"
+  >
+    <div class="space-y-10 mb-8">
+      <section class="flex flex-col md:flex-row gap-8 items-center md:items-start">
+        <div class="avatar">
+          <div
+            class="w-32 h-32 md:w-40 md:h-40 rounded-xl ring ring-primary ring-offset-base-100 ring-offset-2 overflow-hidden"
+          >
+            <img src={USER_AVATAR} alt={USER_NAME} width="160" height="160" loading="eager" />
+          </div>
+        </div>
+
+        <div class="flex-1 text-center md:text-left">
+          <h2 class="text-3xl md:text-4xl font-bold mb-2">{USER_NAME}</h2>
+          <p class="text-xl text-base-content/80 mb-4">总结、分享与记录</p>
+
+          <div class="flex flex-wrap gap-3 justify-center md:justify-start mb-6">
+            <a
+              href="https://github.com/M0reDr1nk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-outline gap-2"
+            >
+              <Icon name="lucide:github" class="w-4 h-4" />
+              <span>GitHub</span>
+            </a>
+            <a href="/rss.xml" class="btn btn-sm btn-outline gap-2">
+              <Icon name="lucide:rss" class="w-4 h-4" />
+              <span>RSS</span>
+            </a>
+          </div>
+
+          <p class="text-base-content/80">
+            这里用来整理做过的事、分享可复用的做法，以及留下过程中的笔记。内容按三个栏目归档：总结写复盘，分享写可照做的步骤，记录写现场与摘录。
+          </p>
+        </div>
+      </section>
+    </div>
+  </MainCard>
+</BaseLayout>

@@ -1,0 +1,84 @@
+# 网站的基本信息
+site:
+  tab: M0reDr1nk # 浏览器标签栏上显示的文本
+  title: M0reDr1nk # 网站的标题
+  description: 总结、分享与记录 # 网站的描述，用于SEO等
+  language: zh # 界面文案使用简体中文；页面 lang 输出为 zh-CN
+  favicon: /favicon.svg # 网站的图标，用于浏览器标签栏和其他地方显示
+  theme: # 更多主题 https://daisyui.com/docs/themes/；此处修改后构建时会自动同步到 daisyUI
+    light: winter # 主题的浅色模式
+    dark: dracula # 主题的深色模式
+    code: github-dark # 代码块的主题 https://expressive-code.com/guides/themes/
+  date_format: YYYY年MM月DD日 # 日期格式设置，支持自定义格式
+  blog: # 博客相关配置
+    pageSize: 8 # 每页显示的文章数量
+  menu: # 菜单配置
+    - id: home
+      text: 首页
+      href: /
+      svg: "material-symbols:home-outline-rounded"
+      target: _self
+    - id: about
+      text: 关于
+      href: /about
+      svg: "material-symbols:info-outline-rounded"
+      target: _self
+    - id: blog
+      text: 文章
+      href: /blog
+      svg: "material-symbols:book-2-outline-rounded"
+      target: _self
+      subItems:
+        - id: all
+          text: 全部文章
+          href: /blog
+          svg: "material-symbols:ink-pen-outline-rounded"
+          target: _self
+        - id: summaries
+          text: 总结
+          href: /blog/category/总结
+          svg: "material-symbols:fact-check-outline-rounded"
+          target: _self
+        - id: sharing
+          text: 分享
+          href: /blog/category/分享
+          svg: "material-symbols:share-outline"
+          target: _self
+        - id: notes
+          text: 记录
+          href: /blog/category/记录
+          svg: "material-symbols:edit-note-outline-rounded"
+          target: _self
+        - id: archives
+          text: 归档
+          href: /blog/archives
+          svg: "material-symbols:archive-outline-rounded"
+          target: _self
+    - id: github
+      text: GitHub
+      href: "https://github.com/M0reDr1nk"
+      target: _blank
+      svg: "material-symbols:code-blocks-outline"
+
+# 用户的个人信息
+user:
+  name: M0reDr1nk # 用户名
+  bio: 总结、分享与记录 # 侧边栏简介
+  site: "https://m0redr1nk.github.io" # 用户的网站链接
+  avatar: /profile.png # 用户头像路径
+  sidebar: # 侧边栏配置
+    social:
+      - href: "https://github.com/M0reDr1nk"
+        ariaLabel: GitHub
+        title: GitHub
+        svg: "ri:github-line"
+      - href: "/rss.xml"
+        ariaLabel: RSS
+        title: RSS
+        svg: "ri:rss-line"
+  footer:
+    social:
+      - href: "https://github.com/M0reDr1nk"
+        ariaLabel: GitHub
+        title: GitHub
+        svg: "ri:github-line"
